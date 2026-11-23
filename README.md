@@ -41,15 +41,15 @@
 
 ## 빌드와 실행
 
-코드는 `.w`(literate 원본)에서 `.go`로 뽑아(tangle) 쓴다.
+코드는 `.gw`(literate 원본)에서 `.go`로 뽑아(tangle) 쓴다.
 
 ```sh
 make run          # 콘솔 프런트: tangle 후 go run .
 make run-gui      # Gio GUI 프런트: tangle 후 go run ./gui
 # 또는 수동으로:
-gtangle pitch/pitch.w     # -> pitch/pitch.go, pitch/pitch_test.go
-gtangle tuner.w           # -> tuner.go, tuner_test.go       (콘솔)
-gtangle gui/gui.w         # -> gui/gui.go, gui/gui_test.go   (GUI)
+gtangle pitch/pitch.gw    # -> pitch/pitch.go, pitch/pitch_test.go
+gtangle tuner.gw          # -> tuner.go, tuner_test.go       (콘솔)
+gtangle gui/gui.gw        # -> gui/gui.go, gui/gui_test.go   (GUI)
 go run .        # 콘솔
 go run ./gui    # GUI 창
 ```
@@ -71,14 +71,14 @@ go run ./gui -a4 442 -sensitivity 0.02   # GUI (같은 플래그)
 
 ## 구조
 
-패키지마다 literate 문서(`.w`) 하나. 각 `.w`는 자기 `.go`와 `_test.go`를 낸다.
+패키지마다 literate 문서(`.gw`) 하나. 각 `.gw`는 자기 `.go`와 `_test.go`를 낸다.
 
 ```text
 guitar-tuner/
-├── pitch/pitch.w   → pitch/pitch.go (+_test.go)   순수 코어 (package pitch)
-├── tuner.w         → tuner.go (+_test.go)          콘솔 프런트 (package main)
-├── gui/gui.w       → gui/gui.go (+_test.go)        Gio GUI 프런트 (package main)
-├── types.w                                          GWEB 조판용 공유 힌트
+├── pitch/pitch.gw  → pitch/pitch.go (+_test.go)   순수 코어 (package pitch)
+├── tuner.gw        → tuner.go (+_test.go)          콘솔 프런트 (package main)
+├── gui/gui.gw      → gui/gui.go (+_test.go)        Gio GUI 프런트 (package main)
+├── types.gw                                         GWEB 조판용 공유 힌트
 └── Makefile
 ```
 
@@ -97,10 +97,10 @@ guitar-tuner/
   내부 파이프라인:
   `고역통과 → YIN 검출 → 어택 억제 → 안정화 → 정확 잠금`.
 
-- **`tuner.w`(콘솔)** — malgo로 마이크를 열어 표본을 `pitch.Stream`에 흘리고,
+- **`tuner.gw`(콘솔)** — malgo로 마이크를 열어 표본을 `pitch.Stream`에 흘리고,
   나오는 `pitch.Result`를 터미널 계기판(ANSI 색상 바늘 눈금)에 그린다.
 
-- **`gui/gui.w`(Gio GUI)** — 같은 마이크 캡처·`pitch.Stream` 파이프라인을 쓰지만,
+- **`gui/gui.gw`(Gio GUI)** — 같은 마이크 캡처·`pitch.Stream` 파이프라인을 쓰지만,
   결과를 웹이 아니라 순수 Go GUI 툴킷 [Gio](https://gioui.org)로 그린 네이티브
   맥 창에 그린다(즉시모드 렌더링이라 바늘이 매끄럽게 움직인다). 오디오 콜백
   고루틴이 결과를 뮤텍스로 지켜지는 상태에 넣고 `window.Invalidate()`로 새
@@ -122,7 +122,7 @@ GUI의 순수 렌더 도우미(바늘 위치·색상·안내 문구)는 `gui`(`g
 
 ## 문서 (literate)
 
-각 `.w`를 weave 하면 한글 조판 PDF가 나온다.
+각 `.gw`를 weave 하면 한글 조판 PDF가 나온다.
 
 ```sh
 make all         # 세 패키지 tangle + weave (PDF)
@@ -134,5 +134,5 @@ make gui         # gui/gui.pdf
 ## 정리
 
 ```sh
-make clean       # 생성물(.go/.tex/.pdf 등) 삭제, .w 원본은 남김
+make clean       # 생성물(.go/.tex/.pdf 등) 삭제, .gw 원본은 남김
 ```

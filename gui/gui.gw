@@ -1,10 +1,10 @@
-@i ../types.w
+@i ../types.gw
 
 \input kotexgweb
 \def\title{기타 튜너: Gio GUI 프런트}
 
 @* 들어가며.
-콘솔(\.{tuner.w}) 곁에 두는 두 번째 프런트엔드다. 웹이 아니라 맥에서 곧바로
+콘솔(\.{tuner.gw}) 곁에 두는 두 번째 프런트엔드다. 웹이 아니라 맥에서 곧바로
 실행되는 창을 띄우되, 순수 Go로 짜인 \.{Gio}(gioui.org)를 쓴다. cgo 브리지나
 별도 언어 없이 지금의 \.{pitch} 코어를 그대로 가져다 쓸 수 있고, {\it
 즉시모드\/}(immediate-mode) 렌더링이라 바늘이 매끄럽게 움직이는 계기판을 그리기에

@@ -1,4 +1,4 @@
-@i types.w
+@i types.gw
 
 \input kotexgweb
 \def\title{기타 튜너 콘솔 프런트}

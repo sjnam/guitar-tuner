@@ -4,7 +4,7 @@
 보여 주는 기타 튜너. 음정 검출은 **외부 라이브러리 없이 YIN 알고리즘을 직접
 구현**했고, 오디오 캡처는 [malgo](https://github.com/gen2brain/malgo)(miniaudio)를
 쓴다. 전체 코드는 Go 전용 literate programming 도구
-**[GWEB](https://github.com/sjnam/gweb)**로 한글 문서와 함께 작성했다.
+[**GWEB**](https://github.com/sjnam/gweb)로 한글 문서와 함께 작성했다.
 
 ```text
    개방현  [A]  D   G   B   E   E
